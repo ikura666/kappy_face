@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>クリックで拡大／右クリックでリセット</title>
+  <style>
+    body {
+      background: #f0f0f0;
+      margin: 0;
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .instruction {
+      margin: 20px;
+      font-size: 24px;
+      color: #333;
+    }
+
+    .image-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: calc(100vh - 80px);
+    }
+
+    .image-container img {
+      transition: transform 0.2s ease;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="instruction">画像をクリック（右クリックでリセット）</div>
+
+  <div class="image-container">
+    <img src="kappy_face.jpg" alt="画像" id="image">
+  </div>
+
+  <script>
+    const img = document.getElementById('image');
+    let scale = 1;
+
+    img.addEventListener('click', () => {
+      scale += 0.2;
+      img.style.transform = `scale(${scale})`;
+    });
+
+    img.addEventListener('contextmenu', (event) => {
+      event.preventDefault();
+      scale = 1;
+      img.style.transform = `scale(${scale})`;
+    });
+  </script>
+</body>
+</html>
